@@ -1215,6 +1215,19 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \titlespacing{\chapter}{0pt}{20pt}{20pt}
 %    \end{macrocode}
 %
+% Section headings use normal size and normal weight to match the sample pages.
+%    \begin{macrocode}
+\titleformat{\section}[hang]
+  {\normalfont\normalsize\raggedright}
+  {\thesection}{1em}{#1}
+\titleformat{\subsection}[hang]
+  {\normalfont\normalsize\raggedright}
+  {\thesubsection}{1em}{#1}
+\titleformat{\subsubsection}[hang]
+  {\normalfont\normalsize\raggedright}
+  {\thesubsubsection}{1em}{#1}
+%    \end{macrocode}
+%
 % The headings of the table of contents, list of figures and list of tables are
 % left-aligned and set in \verb|\large\bfseries| to match the sample pages.
 %    \begin{macrocode}
