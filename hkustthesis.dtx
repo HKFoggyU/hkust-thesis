@@ -1215,6 +1215,22 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \titlespacing{\chapter}{0pt}{20pt}{20pt}
 %    \end{macrocode}
 %
+% The headings of the table of contents, list of figures and list of tables are
+% left-aligned and set in \verb|\large\bfseries| to match the sample pages.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_frontmatter_list_heading:n #1
+{
+  \group_begin:
+    \titleformat{\chapter}[display]
+      {\raggedright\onehalfspacing\large\bfseries\selectfont}
+      {}
+      {0pt}
+      {\MakeUppercase{##1}}
+    \chapter*{#1}
+  \group_end:
+}
+%    \end{macrocode}
+%
 % \subsection{目录}
 % 使用\pkg{tocloft}定制目录文字格式。
 %    \begin{macrocode}
@@ -1245,7 +1261,7 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \renewcommand\tableofcontents{%
   \clearpage
   \raggedbottom
-  \chapter*{\MakeUppercase{\l_@@_toc_title_text}}%
+  \@@_frontmatter_list_heading:n {\l_@@_toc_title_text}
   \addcontentsline{toc}{chapter}{\l_@@_toc_title_text}
   {\singlespacing\@starttoc{toc}}%
 }
@@ -1261,7 +1277,7 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \setlength{\cftfignumwidth}{5.2em}
 \renewcommand\listoffigures{%
   \clearpage
-  \chapter*{\MakeUppercase{\l_@@_lof_title_text}}%
+  \@@_frontmatter_list_heading:n {\l_@@_lof_title_text}
   \addcontentsline{toc}{chapter}{\l_@@_lof_title_text}
   {\singlespacing\@starttoc{lof}}%
 }
@@ -1277,7 +1293,7 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \setlength{\cfttabnumwidth}{5.2em}
 \renewcommand\listoftables{%
   \clearpage
-  \chapter*{\MakeUppercase{\l_@@_lot_title_text}}%
+  \@@_frontmatter_list_heading:n {\l_@@_lot_title_text}
   \addcontentsline{toc}{chapter}{\l_@@_lot_title_text}
   {\singlespacing\@starttoc{lot}}%
 }
