@@ -1185,6 +1185,13 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \geometry{vmargin = 2.5 cm, hmargin = 2.5 cm}
 %    \end{macrocode}
 %
+% Body paragraphs follow the sample's "Each page should begin with a new paragraph":
+% no first-line indentation and one blank line between paragraphs.
+%    \begin{macrocode}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1\baselineskip plus 2pt minus 2pt}
+%    \end{macrocode}
+%
 % \subsubsection{页眉页脚}
 % 
 %    \begin{macrocode}
@@ -1274,9 +1281,12 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \renewcommand\tableofcontents{%
   \clearpage
   \raggedbottom
-  \@@_frontmatter_list_heading:n {\l_@@_toc_title_text}
-  \addcontentsline{toc}{chapter}{\l_@@_toc_title_text}
-  {\singlespacing\@starttoc{toc}}%
+  {%
+    \setlength{\parskip}{0pt}%
+    \@@_frontmatter_list_heading:n {\l_@@_toc_title_text}
+    \addcontentsline{toc}{chapter}{\l_@@_toc_title_text}
+    {\singlespacing\@starttoc{toc}}%
+  }%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -1290,9 +1300,12 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \setlength{\cftfignumwidth}{5.2em}
 \renewcommand\listoffigures{%
   \clearpage
-  \@@_frontmatter_list_heading:n {\l_@@_lof_title_text}
-  \addcontentsline{toc}{chapter}{\l_@@_lof_title_text}
-  {\singlespacing\@starttoc{lof}}%
+  {%
+    \setlength{\parskip}{0pt}%
+    \@@_frontmatter_list_heading:n {\l_@@_lof_title_text}
+    \addcontentsline{toc}{chapter}{\l_@@_lof_title_text}
+    {\singlespacing\@starttoc{lof}}%
+  }%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -1306,9 +1319,12 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \setlength{\cfttabnumwidth}{5.2em}
 \renewcommand\listoftables{%
   \clearpage
-  \@@_frontmatter_list_heading:n {\l_@@_lot_title_text}
-  \addcontentsline{toc}{chapter}{\l_@@_lot_title_text}
-  {\singlespacing\@starttoc{lot}}%
+  {%
+    \setlength{\parskip}{0pt}%
+    \@@_frontmatter_list_heading:n {\l_@@_lot_title_text}
+    \addcontentsline{toc}{chapter}{\l_@@_lot_title_text}
+    {\singlespacing\@starttoc{lot}}%
+  }%
 }
 %    \end{macrocode}
 % \end{macro}
