@@ -1185,6 +1185,13 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \geometry{vmargin = 2.5 cm, hmargin = 2.5 cm}
 %    \end{macrocode}
 %
+% Body paragraphs follow the sample's "Each page should begin with a new paragraph":
+% no first-line indentation and one blank line between paragraphs.
+%    \begin{macrocode}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1\baselineskip plus 2pt minus 2pt}
+%    \end{macrocode}
+%
 % \subsubsection{页眉页脚}
 % 
 %    \begin{macrocode}
@@ -1213,6 +1220,35 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
   {10pt}
   {\MakeUppercase{#1}}
 \titlespacing{\chapter}{0pt}{20pt}{20pt}
+%    \end{macrocode}
+%
+% Section headings use normal size and normal weight to match the sample pages.
+%    \begin{macrocode}
+\titleformat{\section}[hang]
+  {\normalfont\normalsize\raggedright}
+  {\thesection}{1em}{#1}
+\titleformat{\subsection}[hang]
+  {\normalfont\normalsize\raggedright}
+  {\thesubsection}{1em}{#1}
+\titleformat{\subsubsection}[hang]
+  {\normalfont\normalsize\raggedright}
+  {\thesubsubsection}{1em}{#1}
+%    \end{macrocode}
+%
+% The headings of the table of contents, list of figures and list of tables are
+% left-aligned and set in \verb|\large\bfseries| to match the sample pages.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_frontmatter_list_heading:n #1
+{
+  \group_begin:
+    \titleformat{\chapter}[display]
+      {\raggedright\onehalfspacing\large\bfseries\selectfont}
+      {}
+      {0pt}
+      {\MakeUppercase{##1}}
+    \chapter*{#1}
+  \group_end:
+}
 %    \end{macrocode}
 %
 % \subsection{目录}
@@ -1245,9 +1281,12 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \renewcommand\tableofcontents{%
   \clearpage
   \raggedbottom
-  \chapter*{\MakeUppercase{\l_@@_toc_title_text}}%
-  \addcontentsline{toc}{chapter}{\l_@@_toc_title_text}
-  {\singlespacing\@starttoc{toc}}%
+  {%
+    \setlength{\parskip}{0pt}%
+    \@@_frontmatter_list_heading:n {\l_@@_toc_title_text}
+    \addcontentsline{toc}{chapter}{\l_@@_toc_title_text}
+    {\singlespacing\@starttoc{toc}}%
+  }%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -1261,9 +1300,12 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \setlength{\cftfignumwidth}{5.2em}
 \renewcommand\listoffigures{%
   \clearpage
-  \chapter*{\MakeUppercase{\l_@@_lof_title_text}}%
-  \addcontentsline{toc}{chapter}{\l_@@_lof_title_text}
-  {\singlespacing\@starttoc{lof}}%
+  {%
+    \setlength{\parskip}{0pt}%
+    \@@_frontmatter_list_heading:n {\l_@@_lof_title_text}
+    \addcontentsline{toc}{chapter}{\l_@@_lof_title_text}
+    {\singlespacing\@starttoc{lof}}%
+  }%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -1277,9 +1319,12 @@ keywords         .clist_set:N = \l_@@_info_keywords_clist,
 \setlength{\cfttabnumwidth}{5.2em}
 \renewcommand\listoftables{%
   \clearpage
-  \chapter*{\MakeUppercase{\l_@@_lot_title_text}}%
-  \addcontentsline{toc}{chapter}{\l_@@_lot_title_text}
-  {\singlespacing\@starttoc{lot}}%
+  {%
+    \setlength{\parskip}{0pt}%
+    \@@_frontmatter_list_heading:n {\l_@@_lot_title_text}
+    \addcontentsline{toc}{chapter}{\l_@@_lot_title_text}
+    {\singlespacing\@starttoc{lot}}%
+  }%
 }
 %    \end{macrocode}
 % \end{macro}
